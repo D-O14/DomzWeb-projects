@@ -1,4 +1,3 @@
-import { doc } from "prettier";
 import "./carousel.css";
 import { parseHTML, initializeActions, queryAll } from "@utils/DOM.js";
 /*import { icons } from "@assets/Icons/icons.js";

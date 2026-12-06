@@ -1,0 +1,127 @@
+:root {
+    --width: "";
+    --height: "";
+    --spaceBetween: "";
+    --slider-width: "";
+    --slider-height: "";
+    --slidesPerView: "";
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 300ms ease-in-out;
+    -webkit-tap-highlight-color: transparent;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.slider {
+    width: 100%;
+    padding: .5em;
+    display: flex;
+    position: relative;
+    align-items: center;
+    height: var(--height);
+    max-width: var(--width);
+    flex-direction: column;
+    justify-content: center;
+
+    &.dragging {
+        cursor: grab;
+        user-select: none;
+    }
+}
+
+.slides {
+    gap: 1em;
+    display: grid;
+    overflow-x: auto;
+    border-radius: .5rem;
+    grid-auto-flow: column;
+    scroll-behavior: smooth;
+    height: var(--slider-height);
+    max-width: var(--slider-width);
+    scroll-snap-type: inline mandatory;
+    overscroll-behavior-inline: contain;
+    grid-auto-columns: calc((100% - var(--spaceBetween)) / var(--slidesPerView));
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    &:focus-within {
+        outline: 1px solid;
+    }
+
+    & .slide {
+        border-radius: .5rem;
+        scroll-snap-align: start;
+    }
+}
+
+.slider-controls {
+    top: 205px;
+    width: 110%;
+    display: flex;
+    position: absolute;
+    align-items: center;
+    justify-content: space-between;
+
+
+    & .slider-btn {
+        padding: .5em .5em;
+        border-radius: 5rem;
+        box-shadow:
+            0 4px 6px hsla(0, 0%, 0%, 5%),
+            0 10px 20px hsla(0, 0%, 0%, 1%),
+            0 20px 40px hsla(0, 0%, 0%, 15%);
+        background: linear-gradient(to left top, hsl(250, 100%, 50%), hsl(260, 100%, 66%));
+
+        & svg {
+            stroke: hsl(0, 0%, 100%);
+        }
+
+        &:hover {
+            transform: scale(.85);
+        }
+    }
+
+}
+
+.indicators {
+    gap: 1em;
+    display: flex;
+    margin-top: 20px;
+    padding: .5em .75em;
+    align-items: center;
+    border-radius: 5rem;
+    max-width: fit-content;
+    justify-content: center;
+    background: linear-gradient(to left top, hsl(250, 100%, 50%), hsl(260, 100%, 66%));
+}
+
+.indicator {
+    width: 10px;
+    height: 10px;
+    border: none;
+    opacity: .6;
+    padding: .25em;
+    cursor: pointer;
+    border-radius: 5em;
+    background: hsl(0, 0%, 80%);
+}
+
+@media screen and (max-width: 700px) {
+    .slider {
+        max-width: 400px;
+
+        & .slides {
+            gap: 0;
+            grid-auto-columns: 100%;
+        }
+    }
+}

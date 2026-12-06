@@ -1,15 +1,6 @@
-//import { createRipple } from "@utils/button";
 import { attachEvents, parseHTML } from "@utils/DOM.js";
 
-/*function createEvent(button, eventName) {
-    button.dispatchEvent(new CustomEvent(eventName, {
-        detail: { button: button },
-        bubbles: true,
-        composed: true
-    }));
-};*/
-
-export function Button(config = {}) {
+export default function Button(config = {}) {
     const state = { loading: config.loading, disabled: config.disabled };
 
     const lifecycles = {

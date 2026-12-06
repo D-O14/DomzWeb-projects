@@ -1,8 +1,7 @@
 import "./input.css";
 import { attachEvents, parseHTML } from "@utils/DOM.js";
 
-export function Input(config = {}) {
-    const stylesheet = new URL("./input.css", import.meta.url);
+export default function Input(config = {}) {
     const field = parseHTML(`<label for="${ config.id }" class="${ config.labelClass ?? "" }">
           ${ config.label ?? "" }
           <span class="icon ${ config.icon ?? "caret" }-icon" data-icon="${ config.icon ?? "caret" }"></span>
