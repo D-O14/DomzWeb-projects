@@ -1,9 +1,11 @@
 import "./cravory.css";
 import { config } from "./modules/config";
-import { Button } from "@components/button/button.js";
-import { Input } from "@components/form/input/input.js";
+import  Button  from "@components/button/button.js";
+import Input from "@components/form/input/input.js";
+import { Column } from "../../Components/layouts/layout";
 import { initializeIcons } from "@assets/Icons/icons.js";
-import { $, query, parseHTML, initializeActions } from "@utils/DOM.js";
+import Slider from "../../Components/carousel/slider/slider";
+import { $, query, parseHTML, initializeActions, iterate } from "@utils/DOM.js";
 
 let cart = [];
 
@@ -31,6 +33,35 @@ const actions = {
 };
 
 const pages = {};
+
+const testimonials = [
+    {
+        name: "Sarah Khali", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Cravory is my happy place!
+        The coffee is amazing, the vibe is cozy,
+        and the staff are always friendly.
+        Highly recommend!`, rating: 5
+    },
+    {
+        name: "David Rawls", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Best Pastries in town! 
+        Love their chocolate croissant and cinnamon swirl."`, rating: 5
+    },
+    {
+        name: "Amy Brown", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Beautiful work with those eggless cakes of theirs. 
+        Oh, and their kit kat cake was truly impressive as well. 5 stars!"`, rating: 5
+    },
+    {
+        name: "Jessica Maltesers", img: "../../Assets/Images/hotel-pool-night.webp", review: `"The sourdough bread is to die for! 
+        Fresh, soft, and full of flavor.`, rating: 5
+    },
+    {
+        name: "Sophia Liberty", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Cravory never disappoints.
+        Top-notch quality, taste, and service."`, rating: 5
+    },
+    {
+        name: "Michael Stewart", img: "../../Assets/Images/hotel-pool-night.webp", review: `"I always order my custom cakes fom them.
+        Always perfect for every occasion"`, rating: 5
+    },
+];
 
 function Tab(links) {
     const tab = parseHTML(`<span class="tab"></span>`);
@@ -119,7 +150,6 @@ function Footer(config) {
             </div>
         </div>
 
-
         <div class="social-section">
             <menu>
             ${ config.socials.map(social => {
@@ -136,10 +166,10 @@ function Footer(config) {
             <form class="email-form"></form>
         </div>
 
-    <div class="copyright">
+    <!--<div class="copyright">
         <p>&copy;2026 Cravory. All Rights Reserved</p>
         <small class="author">Made with motion</small>
-    </div>
+    </div>-->
     </div>`);
 
     footer.querySelector(".email-form").append(
@@ -149,7 +179,7 @@ function Footer(config) {
     return footer;
 };
 
-function Slider(items) {
+function mediaScroller(items) {
     return `
     ${ items.map((category) => `
         <div class="category">
@@ -198,8 +228,21 @@ function ProductCard(product) {
         </article>`;
 };
 
-function TestimonialCard(config) { return parseHTML(``) };
-function TestimonialSlider(config) { return parseHTML(``) };
+function TestimonialCard(testimonial) {
+    return `
+    ${ Column({
+        tagName: "article", className: "testimonial",
+        content:
+            `<p class="review">${ testimonial.review }</p>
+            <div class="reviewer">
+                ${ imgDisplay({ src: testimonial.img, alt: `Image of ${ testimonial.name }`, className: "reviewer-img" }) }
+                <div class="reviewer-info">
+                    <h1>${ testimonial.name }</h1>
+                    ${ iterate(testimonial.rating, `<span class="icon rating-icon" data-icon="rating"></span>`) }
+                </div>
+            </div>
+        `}) }`
+};
 
 function homePage() {
     return `<section class="hero-section two-column" id="hero">
@@ -240,7 +283,7 @@ function homePage() {
     <section class="section categories-section" id="categories">
         <h2 class="section-header">-Products and variations-</h2>
         <div class="categories">
-            ${ Slider(config.categories) }
+            ${ mediaScroller(config.categories) }
         </div>
     </section>
 
@@ -310,7 +353,15 @@ function homePage() {
                 <span class="icon" data-icon="arrowRight"></span>
             </a>
         </div>
-    </section>`;
+    </section>
+    
+    <!--<section class="testimonials-section" id="testimonials">
+        ${Slider(testimonials, {
+                    slidesPerView: 1, spaceBetween: 0, sliderHeight: "200px", noDisplay: "indicators",
+                    width: "400px", height: "500px", markup: (testimonial) => { return TestimonialCard(testimonial) }
+        })}
+    </section>-->
+    `;
 };
 
 function router() { };

@@ -65,4 +65,5 @@ function Column(config = {}) {
         ${ config.content }
     </${ config.tagName ?? "div" }>`;
 };
+
 initializeIcons(document)

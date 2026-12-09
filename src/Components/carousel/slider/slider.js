@@ -1,4 +1,5 @@
 import "./slider.css";
+//import Button from "../../button/button";
 import { attachEvents, iterate, setAttributes, parseHTML } from "@utils/DOM.js";
 
 const root = document.documentElement;
@@ -26,7 +27,6 @@ export default function Slider(slides = [], config = {}) {
             mousemove: (e) => { lifecycles.dragging(e) },
         },
         autoSlides: false,
-        scrollMode: "normal",
         ...config
     };
 
@@ -97,9 +97,13 @@ export default function Slider(slides = [], config = {}) {
 
     const views = {
         vertical: () => { return parseHTML(``) },
+        horizontal: () => { return parseHTML(``) },
         bidirectional: () => { return parseHTML(``) }
     };
 
+    const mode = config.scrollMode ?? "horizontal";
+
+   //const slider = views[mode]();
     const slider = parseHTML(`
     <div class="slider">
         <div class="slides">
@@ -120,6 +124,10 @@ export default function Slider(slides = [], config = {}) {
     const firstChildWidth = sliderElement.firstElementChild.offsetWidth;
     const elementPerView = Math.round(sliderElement.offsetWidth / firstChildWidth);
 
+    if (!views[mode]) {
+        throw new Error(`Unsupported scroll mode: ${ mode }`)
+    }; 
+
     if (config.loops) {
         sliderElementChildren.slice(-elementPerView).reverse().forEach(element => {
             sliderElement.insertAdjacentHTML("afterbegin", element.outerHTML);
@@ -135,13 +143,15 @@ export default function Slider(slides = [], config = {}) {
                 elementPerView
             );
         })
-    }
+    };
 
     if (config.autoSlides) {
         lifecycles.startAutoSlide();
         sliderElement.addEventListener("mouseenter", () => { lifecycles.stopAutoSlide() });
         sliderElement.addEventListener("mouseleave", () => { lifecycles.startAutoSlide() });
     };
+
+    if (config.noDisplay) { slider.querySelector(`.${config.noDisplay}`).classList.add("no-display") };
 
     for (const button of sliderBtns) {
         button.addEventListener("click", () => {

@@ -1,4 +1,4 @@
-import { attachEvents, parseHTML } from "@utils/DOM.js";
+import { attachEvents, parseHTML, html } from "@utils/DOM.js";
 
 export default function Button(config = {}) {
     const state = { loading: config.loading, disabled: config.disabled };
@@ -8,14 +8,13 @@ export default function Button(config = {}) {
         destroy(element) { },
     };
 
-    const button = parseHTML(
-        `<button type="${ config.type ?? "button" }" ${ config.iconOnly ? `aria-label="${ config.text ?? config.ariaLabel }"` : "" } 
+    const button = html(`<button type="${ config.type ?? "button" }" ${ config.iconOnly ? `aria-label="${ config.text ?? config.ariaLabel }"` : "" } 
         class="${ config.className ?? "motus-btn" }"  ${ config.id ? `id="${ config.id}"` : "" }
         ${ config.disabled ? `disabled` : "" } ${ config.action ? `data-action="${ config.action }"` : "" } 
         ${ config.attributes ? config.attributes.map((attr) => { return attr }).join(" ") : "" }>
         ${ config.iconOnly ?
             `<span class="icon ${ config.icon }-icon" data-icon="${ config.icon ?? "" }"></span >` :
-            `<span class="text">${ config.text }</span>
+            `<span class="text">${ config.text ?? "Button"}</span>
         ${ config.icon ? `<span class="icon ${ config.icon }-icon" data-icon="${ config.icon }"></span>` : "" }`
         }
         ${ config.children ?? "" }

@@ -22,8 +22,8 @@
 		"dev": "vite",
 		"build": "vite build",
 		"preview": "vite preview",
-		"tailwindcss": "tailwindcss -i ./src/Styles/tailwindcss/input.css -o ./src/Styles/tailwindcss/output.css --watch",
-		"build:css": "tailwindcss -i ./src/Styles/tailwindcss/input.css -o ./src/Styles/tailwindcss/output.css --minify"
+		"tailwindcss": "tailwindcss -i ./src/styles/tailwindcss/input.css -o ./src/styles/tailwindcss/output.css --watch",
+		"build:css": "tailwindcss -i ./src/styles/tailwindcss/input.css -o ./src/styles/tailwindcss/output.css --minify"
 	},
 	"devDependencies": {
 		"@tailwindcss/postcss": "^4.3.3",

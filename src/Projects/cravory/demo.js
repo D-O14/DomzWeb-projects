@@ -1,9 +1,10 @@
 import "./demo.css";
-import { iterate } from "@utils/DOM.js";
+import { iterate, html } from "@utils/DOM.js";
 import ImgDisplay from "@components/media/img/img.js";
 import { initializeIcons } from "@assets/Icons/icons.js";
-import Slider  from "../../Components/carousel/slider/slider.js";
 import { View, Column } from "@components/layouts/layout.js";
+import Slider from "../../Components/carousel/slider/slider.js";
+import { initializeActions, parseHTML } from "../../Utilities/DOM.js";
 
 const testimonials = [
     {
@@ -32,7 +33,7 @@ const testimonials = [
         name: "Michael Stewart", img: "../../Assets/Images/hotel-pool-night.webp", review: `"I always order my custom cakes fom them.
         Always perfect for every occasion"`, rating: 5
     },
-]
+];
 
 function productCard() {
     return `
@@ -87,9 +88,32 @@ function TestimonialCard(testimonial) {
 document.querySelector("main").append(View({
     className: "view", content:
         Slider(testimonials, {
-            slidesPerView: 1, spaceBetween: 0, sliderHeight: "200px",
+            slidesPerView: 1, spaceBetween: 0, sliderHeight: "200px", noDisplay: "indicators",
             width: "400px", height: "500px", markup: (testimonial) => { return TestimonialCard(testimonial) }
         })
 }));
 
+function init_engine(content) {
+    const root = document.querySelector(".app") || document.querySelector(".site");
+
+    if (!root) {
+        const newRoot = document.querySelector("main");
+        if (!newRoot) throw new Error("No application root found!");
+        newRoot.classList.add("app");
+        if (content instanceof HTMLElement) {
+            newRoot.append(content);
+        } else if(typeof content === "string"){
+            newRoot.append(parseHTML(`${ content }`));
+        };
+    };
+
+    initializeIcons();
+    initializeActions();
+};
+
+function Icon(icon) {
+    return html`<span class="icon ${ icon }-icon" data-icon="${ icon }"></span>`;
+};
+
+//init_engine();
 initializeIcons();
