@@ -14,7 +14,7 @@ export const validators = {
     graduation: validateDate,
     password: validatePassword,
     confirmedPassword: validatePassword,
-}
+};
 
 export function validateInput(input, ruleset) {
     const rules = ruleset[input.name] ?? {};
@@ -45,7 +45,7 @@ export function getFields(input) {
         container, icon: container.querySelector("span"),
         field, error: field.querySelector(".error-text"),
     }
-}
+};
 
 export function showError(input, message) {
     const { container, icon, error } = getFields(input);
@@ -53,7 +53,7 @@ export function showError(input, message) {
     icon.classList.add("error");
     error.textContent = message;
     return false;
-}
+};
 
 export function clearError(input) {
     const { container, icon, error } = getFields(input);
@@ -61,7 +61,7 @@ export function clearError(input) {
     icon.classList.remove("error");
     error.textContent = "";
     return true;
-}
+};
 
 export function validateName(input, rules) {
     if (!validateInput(input, rules)) return false;
@@ -104,7 +104,7 @@ export function validateHandle(input, rules) {
         return false;
     };
     return true;
-}
+};
 
 export function validateEmail(input, rules) {
     if (!validateInput(input, rules)) return false;
@@ -137,7 +137,7 @@ export function validatePassword(input, rules) {
         }
     }
     return true;
-}
+};
 
 export function validateReserved(input, rules) {
     const reserved = rules.reserved ?? [];
@@ -154,4 +154,4 @@ export function validateReserved(input, rules) {
         }   
     }
     return true;
-}
+};

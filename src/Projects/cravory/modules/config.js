@@ -50,8 +50,31 @@ export const config = {
         { anchor: "Licensing", path: "#" },
     ],
     testimonials: [
-        { name: "", img: "", review: "" },
-        { name: "", img: "", review: "" },
-        { name: "", img: "", review: "" },
+        {
+            name: "Sarah Khali", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Cravory is my happy place!
+            The coffee is amazing, the vibe is cozy,
+            and the staff are always friendly.
+            Highly recommend!`, rating: 5
+        },
+        {
+            name: "David Rawls", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Best Pastries in town! 
+            Love their chocolate croissant and cinnamon swirl."`, rating: 5
+        },
+        {
+            name: "Amy Brown", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Beautiful work with those eggless cakes of theirs. 
+            Oh, and their kit kat cake was truly impressive as well. 5 stars!"`, rating: 5
+        },
+        {
+            name: "Jessica Maltesers", img: "../../Assets/Images/hotel-pool-night.webp", review: `"The sourdough bread is to die for! 
+            Fresh, soft, and full of flavor.`, rating: 5
+        },
+        {
+            name: "Sophia Liberty", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Cravory never disappoints.
+            Top-notch quality, taste, and service."`, rating: 5
+        },
+        {
+            name: "Michael Stewart", img: "../../Assets/Images/hotel-pool-night.webp", review: `"I always order my custom cakes fom them.
+            Always perfect for every occasion"`, rating: 5
+        },
     ],
 };

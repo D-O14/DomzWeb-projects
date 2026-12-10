@@ -1,6 +1,6 @@
 import "./mediaScroller.css";
 
-export function MediaScroller(items) {
+export default function MediaScroller(items) {
     return `
         <div class="media-scroller snaps-inline">
         ${ items.map((media) => {

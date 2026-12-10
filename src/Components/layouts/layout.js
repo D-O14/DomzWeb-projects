@@ -1,4 +1,4 @@
-import "./layout.css"; 
+import "./layout.css";
 import { setAttributes, parseHTML } from "@utils/DOM.js";
 
 export function View(config = {}) {
@@ -61,7 +61,7 @@ export function HStack(config = {}) {
     };
 
     return `<div class="${ config.className ?? "" } horizontally-stacks" 
-    style="gap: ${ config.spaceBetween }" align-items: ${ config.position }>
+    style="gap: ${ config.spaceBetween }; align-items: ${ config.position }; ${ setStyles() }">
         ${ config.children }
     </div>`;
 };

@@ -1,10 +1,10 @@
 import "./cravory.css";
-import { config } from "./modules/config";
-import  Button  from "@components/button/button.js";
+import { config } from "./modules/config.js";
+import Button from "@components/button/button.js";
 import Input from "@components/form/input/input.js";
-import { Column } from "../../Components/layouts/layout";
+import { Column } from "@components/layouts/layout";
 import { initializeIcons } from "@assets/Icons/icons.js";
-import Slider from "../../Components/carousel/slider/slider";
+import Slider from "@components/carousel/slider/slider";
 import { $, query, parseHTML, initializeActions, iterate } from "@utils/DOM.js";
 
 let cart = [];
@@ -32,36 +32,8 @@ const actions = {
     },
 };
 
+const sections = [];
 const pages = {};
-
-const testimonials = [
-    {
-        name: "Sarah Khali", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Cravory is my happy place!
-        The coffee is amazing, the vibe is cozy,
-        and the staff are always friendly.
-        Highly recommend!`, rating: 5
-    },
-    {
-        name: "David Rawls", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Best Pastries in town! 
-        Love their chocolate croissant and cinnamon swirl."`, rating: 5
-    },
-    {
-        name: "Amy Brown", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Beautiful work with those eggless cakes of theirs. 
-        Oh, and their kit kat cake was truly impressive as well. 5 stars!"`, rating: 5
-    },
-    {
-        name: "Jessica Maltesers", img: "../../Assets/Images/hotel-pool-night.webp", review: `"The sourdough bread is to die for! 
-        Fresh, soft, and full of flavor.`, rating: 5
-    },
-    {
-        name: "Sophia Liberty", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Cravory never disappoints.
-        Top-notch quality, taste, and service."`, rating: 5
-    },
-    {
-        name: "Michael Stewart", img: "../../Assets/Images/hotel-pool-night.webp", review: `"I always order my custom cakes fom them.
-        Always perfect for every occasion"`, rating: 5
-    },
-];
 
 function Tab(links) {
     const tab = parseHTML(`<span class="tab"></span>`);
@@ -245,7 +217,7 @@ function TestimonialCard(testimonial) {
 };
 
 function homePage() {
-    return `<section class="hero-section two-column" id="hero">
+    return parseHTML(`<section class="hero-section two-column" id="hero">
         <div class="hero-content">
             <small class="hero-subtext">Baked fresh. Made with love</small>
             <h1 class="hero-header">Freshly Baked Delights, Every Day</h1>
@@ -355,22 +327,21 @@ function homePage() {
         </div>
     </section>
     
-    <!--<section class="testimonials-section" id="testimonials">
-        ${Slider(testimonials, {
-                    slidesPerView: 1, spaceBetween: 0, sliderHeight: "200px", noDisplay: "indicators",
-                    width: "400px", height: "500px", markup: (testimonial) => { return TestimonialCard(testimonial) }
-        })}
-    </section>-->
-    `;
+    <section class="testimonials-section" id="testimonials">
+        ${ Slider(config.testimonials, {
+        slidesPerView: 1, spaceBetween: 0, sliderHeight: "200px", noDisplay: "indicators",
+        width: "400px", height: "500px", markup: (testimonial) => { return TestimonialCard(testimonial) }
+    }) }
+    </section>`)
 };
 
 function router() { };
 
 function renderApp() {
-    $("site").innerHTML = homePage();
+    $("site").append(homePage());
     $("siteHeader").append(NavBar(config));
     $("siteFooter").append(Footer(config));
-    initializeIcons();
+    initializeIcons(document);
     initializeActions(document, actions);
 };
 

@@ -34,14 +34,6 @@ my-button.active::part(button) {
     border: var(--active-brdr);
 }
 
-.button-view {
-    height: 100dvh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: url(../../../Assets/Images/abstract-waves.jpg);
-}
-
 .text {
     font-size: var(--font-size);
     font-weight: var(--weight-thick);

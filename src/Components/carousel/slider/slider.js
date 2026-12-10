@@ -1,31 +1,16 @@
 import "./slider.css";
-//import Button from "../../button/button";
-import { attachEvents, iterate, setAttributes, parseHTML } from "@utils/DOM.js";
+import Button from "../../button/button";
+import { attachEvents, iterate, parseHTML } from "@utils/DOM.js";
 
 const root = document.documentElement;
-
-function Button(config = {}) {
-    return `<button type="${ config.type ?? "button" }" ${ config.iconOnly ? `aria-label="${ config.text ?? config.ariaLabel }"` : "" } 
-        class="${ config.className ?? "motus-btn" }"  ${ config.id ? `id="${ config.id }"` : "" }
-        ${ config.disabled ? `disabled` : "" } ${ config.action ? `data-action="${ config.action }"` : "" } 
-        ${ setAttributes(config.attributes) }>
-        ${ config.iconOnly ?
-            `<span class="icon ${ config.icon }-icon" data-icon="${ config.icon ?? "" }"></span >` :
-            `<span class="text">${ config.text }</span>
-        ${ config.icon ? `<span class="icon ${ config.icon }-icon" data-icon="${ config.icon }"></span>` : "" }`
-        }
-        ${ config.children ?? "" }
-        ${ config.loader ? `<span class="loader"></span>` : "" }
-    </button>`
-};
 
 export default function Slider(slides = [], config = {}) {
     config = {
         loops: true,
-        events: {
+        /*events: {
             mousedown: (e) => { lifecycles.dragStart(e) },
             mousemove: (e) => { lifecycles.dragging(e) },
-        },
+        },*/
         autoSlides: false,
         ...config
     };
@@ -103,15 +88,15 @@ export default function Slider(slides = [], config = {}) {
 
     const mode = config.scrollMode ?? "horizontal";
 
-   //const slider = views[mode]();
+    //const slider = views[mode]();
     const slider = parseHTML(`
     <div class="slider">
         <div class="slides">
         ${ slides.map(slide => config.markup(slide)).join("") }
         </div>
         <menu class="slider-controls">
-            ${ Button({ className: "slider-btn prev-slide-btn", ariaLabel: "Move to previous slide", iconOnly: true, icon: "arrowLeft", attributes: ["data-direction='-1'"] }) }
-            ${ Button({ className: "slider-btn next-slide-btn", ariaLabel: "Move to next slide", iconOnly: true, icon: "arrowRight", attributes: ["data-direction='1'"] }) }
+            ${ Button({ className: "slider-btn prev-slide-btn", ariaLabel: "Move to previous slide", iconOnly: true, icon: "arrowLeft", events: { click() { lifecycles.slideTo(-1) } } }) }
+            ${ Button({ className: "slider-btn next-slide-btn", ariaLabel: "Move to next slide", iconOnly: true, icon: "arrowRight", events: { click() { lifecycles.slideTo(1) } } }) }
         </menu>
         <div class="indicators">
             ${ iterate(slides.length, `<span class="indicator"></span>`) }
@@ -119,14 +104,13 @@ export default function Slider(slides = [], config = {}) {
     </div>`);
 
     const sliderElement = slider.querySelector(".slides");
-    const sliderBtns = slider.querySelectorAll(".slider-btn");
     const sliderElementChildren = [...sliderElement.children];
     const firstChildWidth = sliderElement.firstElementChild.offsetWidth;
     const elementPerView = Math.round(sliderElement.offsetWidth / firstChildWidth);
 
     if (!views[mode]) {
         throw new Error(`Unsupported scroll mode: ${ mode }`)
-    }; 
+    };
 
     if (config.loops) {
         sliderElementChildren.slice(-elementPerView).reverse().forEach(element => {
@@ -151,23 +135,17 @@ export default function Slider(slides = [], config = {}) {
         sliderElement.addEventListener("mouseleave", () => { lifecycles.startAutoSlide() });
     };
 
-    if (config.noDisplay) { slider.querySelector(`.${config.noDisplay}`).classList.add("no-display") };
-
-    for (const button of sliderBtns) {
-        button.addEventListener("click", () => {
-            lifecycles.slideTo(button.dataset.direction);
-        });
-    };
+    if (config.noDisplay) { slider.querySelector(`.${ config.noDisplay }`).classList.add("no-display") };
 
     root.style.setProperty("--width", config.width ?? `1000px`);
     root.style.setProperty("--height", config.height ?? `400px`);
     root.style.setProperty("--slidesPerView", config.slidesPerView ?? 3);
     root.style.setProperty("--slider-width", config.sliderWidth ?? `100%`);
     root.style.setProperty("--slider-height", config.sliderHeight ?? `100%`);
-    root.style.setProperty("--spaceBetween", `${ config.spaceBetween ?? 2}em`);
+    root.style.setProperty("--spaceBetween", `${ config.spaceBetween ?? 2 }em`);
 
     [...sliderElement.children].forEach(child => { child.classList.add("slide") });
-    document.addEventListener("mouseup", () => { lifecycles.dragStop() });
+    //document.addEventListener("mouseup", () => { lifecycles.dragStop() });
     attachEvents(sliderElement, config.events);
 
     return slider;

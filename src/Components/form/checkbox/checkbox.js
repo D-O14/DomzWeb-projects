@@ -1,31 +1,25 @@
-import { createTemplate, createStyle } from "@utils/component.js";
+import "./checkbox.css";
+import { runtime } from "@utils/runtime.js";
 
-const template = createTemplate(
-    `<label for="checkbox">
-        <span class="custom-checkbox" part="checkbox"></span>
-        <input type="checkbox" class="checkbox" id="checkbox">
-    </label>`
-);
-
-export default class checkBox extends HTMLElement {
-    constructor() {
-        super();
-        const shadow = this.attachShadow({ mode: "open" });
-        const checkbox = template.content.cloneNode(true);
-        const style = createStyle("./checkbox.css", import.meta.url);
-        shadow.append(style, checkbox);
-
-        this.check = shadow.querySelector(".checkbox");
-        this.customCheck = shadow.querySelector(".custom-checkbox");
-        this.check.addEventListener("click", () => {
-            this.check.checked === true ? this.customCheck.classList.add("checked") :
-                this.customCheck.classList.remove("checked");
-        });
+export default function checkBox(config = {}) { 
+    config = {
+        checked: false,
+        events: {
+            click() {
+                config.checked === true ? customCheckBoxElement.classList.add("checked") :
+                    customCheckBoxElement.classList.remove("checked")
+            }
+        },
+        ...config
     };
 
-    connectedCallback() { 
-        
-    };
+    const checkbox = runtime.parseHTML(`
+        <label for="${config.id}">
+        <span class="custom-checkbox"></span>
+        <input type="checkbox" ${config.checked ? `checked="${config.checked}"` : ""} class="checkbox ${config.className}" id="${config.id}">
+    </label>`);
+
+    const customCheckBoxElement = checkbox.querySelector(".custom-checkbox");
+
+    return checkbox;
 };
-
-customElements.define("check-box", checkBox);

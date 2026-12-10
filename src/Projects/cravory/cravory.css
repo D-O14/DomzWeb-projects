@@ -821,6 +821,53 @@
             }
         }
     }
+
+    .testimonial {
+        gap: 1em;
+        display: flex;
+        padding: 1em 2em;
+        align-items: start;
+        color: var(--brown);
+        border-radius: .5rem;
+        background: hsl(from var(--apricot) h calc(s - 10) l);
+    }
+
+    .reviewer-img {
+        width: 50px;
+        height: 50px;
+        border-radius: 5rem;
+    }
+
+    .review {
+        height: 100%;
+        max-width: 60ch;
+    }
+
+    .reviewer {
+        gap: 1em;
+        display: flex;
+        align-items: center;
+
+        & .reviewer-info {
+            & h1 {
+                font-size: 18px;
+                font-weight: normal;
+            }
+
+            & svg {
+                width: 16px;
+                height: 16px;
+            }
+        }
+    }
+
+    .slider-controls {
+
+        & .slider-btn {
+            padding: .5em 1em;
+            background: var(--brown);
+        }
+    }
 }
 
 @layer utilities {

@@ -1,10 +1,10 @@
 import "./demo.css";
-import { iterate, html } from "@utils/DOM.js";
+import { iterate } from "@utils/DOM.js";
 import ImgDisplay from "@components/media/img/img.js";
 import { initializeIcons } from "@assets/Icons/icons.js";
+import Slider from "@components/carousel/slider/slider.js";
+import { initializeActions, parseHTML } from "@utils/DOM.js";
 import { View, Column } from "@components/layouts/layout.js";
-import Slider from "../../Components/carousel/slider/slider.js";
-import { initializeActions, parseHTML } from "../../Utilities/DOM.js";
 
 const testimonials = [
     {
@@ -112,7 +112,7 @@ function init_engine(content) {
 };
 
 function Icon(icon) {
-    return html`<span class="icon ${ icon }-icon" data-icon="${ icon }"></span>`;
+    return parseHTML(`<span class="icon ${ icon }-icon" data-icon="${ icon }"></span>`);
 };
 
 //init_engine();

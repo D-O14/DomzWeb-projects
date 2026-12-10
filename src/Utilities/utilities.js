@@ -99,15 +99,6 @@ export function sortOldest(data, property, render, object) {
     render({ ...object, items: oldest });
 };
 
-export function setStyle(element, property, value) {
-    element.style[property] = value;
-};
-
-export function when(condition, operation, fallback) {
-    if (condition) { operation?.() }
-    else { fallback?.() }
-};
-
 /* Helpers */
 
 function isThisWeek(date) {

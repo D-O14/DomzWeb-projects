@@ -1,20 +1,24 @@
-import "./input.css";
-import { attachEvents, parseHTML } from "@utils/DOM.js";
+import { runtime } from "@utils/runtime.js";
+import Icon from "../../icon/icon";
+
+/**
+ * 
+ * @param {Object} Input Field Configuration 
+ * @returns {HTMLInputElement}
+ */
 
 export default function Input(config = {}) {
     const field = parseHTML(`<label for="${ config.id }" class="${ config.labelClass ?? "" }">
           ${ config.label ?? "" }
-          <span class="icon ${ config.icon ?? "caret" }-icon" data-icon="${ config.icon ?? "caret" }"></span>
+          ${ Icon(config.icon ?? "caret") }
           <input ${ config.value ? `value="${ config.value }"` : "" } type="${ config.type ?? "text" }" placeholder="${ config.placeholder ?? "input here" }" id="${ config.id }" 
           ${ config.name ? `name="${ config.name }"` : "" } class="${ config.className }"  ${ config.required ? "required" : "" } 
-          ${ config.attributes ? config.attributes.map(attr => { return attr }).join(" ") : "" }>
+          ${ runtime.setAttributes(config.attributes) }>
           ${ config.required ? `<span class="error" id="error-${ config.id }" aria-live="polite"></span>` : "" }
       </label>`);
 
     const inputElement = field.querySelector("input");
     const inputIcon = field.querySelector(".icon");
-
-    attachEvents(inputElement, config.events);
 
     field.update = function update(newProps = {}) {
         const props = { ...config };
@@ -36,8 +40,33 @@ export default function Input(config = {}) {
         //if ("attributes" in newProps) { config.attributes = props.attributes };
         if ("placeholder" in newProps) { inputElement.placeholder = props.placeholder };
     };
-    
+
+    /*field.toggle = function toggleField(toggle, input) {
+        const toggleIcon = toggle.querySelector(".icon");
+        toggle.addEventListener("click", () => {
+            if (input.type === "password") {
+                input.type = "text";
+                toggleIcon.dataset.icon = "eyeOff";
+                initializeIcons(toggle);
+            } else {
+                input.type = "password";
+                toggleIcon.dataset.icon = "eyeOn";
+                initializeIcons(toggle);
+            };
+        });
+    };
+
+    field.search = function({ items, property }) {
+        const query = inputElement.value.toLowerCase().trim();
+        const searched = items.filter(item => {
+            const field = item[property];
+            return typeof field && field.includes(query);
+        });
+        return searched;
+    };*/
+
     field.clear = function clear() { inputElement.value = "" };
 
+    runtime.attachEvents(inputElement, config.events);
     return field;
 };
