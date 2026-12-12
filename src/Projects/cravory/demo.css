@@ -10,11 +10,35 @@
         Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
+:root {
+    --wine: hsl(1, 61%, 27%);
+    --gothic: hsl(30, 11%, 4%);
+    --camel: hsl(37, 42%, 54%);
+    --brown: hsl(25, 57%, 38%);
+    --coffee: hsl(22, 47%, 18%);
+    --cozy-cafe: hsl(40, 7%, 8%);
+    --apricot: hsl(43, 100%, 83%);
+
+    --primary: hsl(354, 31%, 20%);
+    --primary-5: hsl(0, 10%, 96%);
+    --primary-10: hsl(0, 7%, 92%);
+    --primary-25: hsl(357, 24%, 83%);
+    --primary-50: hsl(355, 11%, 61%);
+    --primary-75: hsl(344, 15%, 39%);
+
+    --accent: hsl(30, 93%, 51%);
+    --accent-2: hsl(0, 100%, 59%);
+}
+
 button {
     border: none;
     cursor: pointer;
     padding: .5em 1em;
     border-radius: .5em;
+}
+
+a {
+    text-decoration: none;
 }
 
 svg {
@@ -23,105 +47,13 @@ svg {
     vertical-align: middle;
 }
 
-.product-card {
-    display: flex;
-    padding: .25em;
-    height: 350px;
-    max-width: 250px;
-    align-items: start;
-    border-radius: 1rem;
-    flex-direction: column;
-    box-shadow: 0 1px 1px;
+figure {
+    cursor: pointer;
+    overflow: hidden;
 
-    & .card-header {
-        height: 80%;
-        position: relative;
-
-        & .product-category {
-            top: -5px;
-            z-index: 1;
-            right: -20px;
-            font-size: 12px;
-            font-weight: 600;
-            padding: .5em 1em;
-            position: absolute;
-            border-radius: 5em;
-            max-width: fit-content;
-            text-transform: capitalize;
-            background: hsl(0, 0%, 80%);
-        }
-
-        & .product-display {
-            height: 100%;
-            border-radius: 1rem;
+    &:hover {
+        & img {
+            transform: scale(1.1);
         }
     }
-
-    & .card-content {
-        width: 100%;
-        display: flex;
-        align-items: start;
-        padding-inline: .5em;
-        flex-direction: column;
-
-        & .product-specs {
-            width: 100%;
-            display: flex;
-            margin-top: 10px;
-            margin-bottom: 5px;
-            align-items: center;
-            justify-content: space-between;
-
-            & .product-name {
-                font-size: 20px;
-                font-weight: 500;
-            }
-
-            & .product-price {
-                font-size: 18px;
-            }
-        }
-
-        & .product-tags {
-            gap: .75em;
-            width: 100%;
-            display: flex;
-            margin-block: 10px;
-
-            & .product-tag {
-                flex: 1;
-                font-size: 10px;
-                text-wrap: nowrap;
-                text-align: center;
-                padding: .45em .5em;
-                border-radius: .5rem;
-                text-transform: capitalize;
-                background: hsl(0, 0%, 80%);
-            }
-        }
-
-        .card-actions {
-            width: 100%;
-            display: flex;
-            align-items: start;
-            justify-content: space-between;
-
-            & .card-btn {
-                font-size: 1rem;
-                font-weight: 600;
-                padding: .25em .45em;
-                border-radius: 5rem;
-                border: 1px solid transparent;
-
-                & svg {
-                    width: 16px;
-                    height: 16px;
-                }
-            }
-        }
-    }
-}
-
-.slide{
-    border: 1px solid hsl(0, 0%, 80%);
 }

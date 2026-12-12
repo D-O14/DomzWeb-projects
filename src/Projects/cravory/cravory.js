@@ -1,11 +1,7 @@
 import "./cravory.css";
 import { config } from "./modules/config.js";
-import Button from "@components/button/button.js";
-import Input from "@components/form/input/input.js";
-import { Column } from "@components/layouts/layout";
-import { initializeIcons } from "@assets/Icons/icons.js";
-import Slider from "@components/carousel/slider/slider";
-import { $, query, parseHTML, initializeActions, iterate } from "@utils/DOM.js";
+import { init_engine } from "@utils/motus.js";
+import { $, query, parseHTML, iterate } from "@utils/DOM.js";
 
 let cart = [];
 
@@ -54,7 +50,7 @@ function NavBar(config) {
     const navbar = parseHTML(`
         <nav class= "site-navbar">
           <a href="#/" class="logo">
-            <span class="icon logo-icon" data-icon="${ config.logo }"></span>
+            ${ Icon(config.logo) }
             <span class="brand-name">
                 <!--${ config.brandName }-->
                 <span>
@@ -64,7 +60,7 @@ function NavBar(config) {
                     <span class="covered">Bak</span>ery & Cafe
                 </small>
             </span>
-            <span class="icon coffee-icon" data-icon="coffee"></span>
+            ${ Motus.Icon("coffee") }
           </a>
           <div class="navbar">
             <ul class="nav-links">
@@ -75,15 +71,14 @@ function NavBar(config) {
     }).join("") }
             </ul>
           </div>
-          <menu class="nav-menu"></menu>
+          <menu class="nav-menu">
+            ${ Button({ className: "user-btn", icon: "account", iconOnly: true, ariaLabel: "Become a user", attributes: ["title='Become a user'"] }) }
+            ${ Button({ className: "cart-btn", icon: "shoppingCart", iconOnly: true, ariaLabel: "Open your cart", children: `<span class="cart-count" id="cartCount"> ${ cart.length }</span>` }) }
+            ${ Button({ className: "nav-toggle", icon: "menubar", children: Motus.Icon("close"), action: "showMenu", iconOnly: true, ariaLabel: "Toggle navbar menu" }) }
+          </menu>
       </nav>`);
 
     const links = navbar.querySelectorAll("a");
-    navbar.querySelector(".nav-menu").append(
-        Button({ className: "user-btn", id: "", icon: "account", iconOnly: true, ariaLabel: "Become a user", attributes: ["title='Become a user'"] }),
-        Button({ className: "cart-btn", id: "", icon: "shoppingCart", iconOnly: true, ariaLabel: "Open your cart", children: `<span class="cart-count" id="cartCount">${ cart.length }</span>` }),
-        Button({ className: "nav-toggle", id: "", icon: "menubar", children: `<span class="icon close-icon" data-icon="close"></span>`, action: "showMenu", iconOnly: true, ariaLabel: "Toggle navbar menu" }),
-    );
     navbar.querySelector(".nav-links").after(Tab(links));
     return navbar;
 };
@@ -126,8 +121,8 @@ function Footer(config) {
             <menu>
             ${ config.socials.map(social => {
                 return `
-                <a href="${ social.path }" title="${ social.name }" aria-label="Link to cravory's ${ social.name } account">
-                    <span class="social-icon ${ social.icon }-icon" data-icon="${ social.icon }"></span>
+                <a href="${ social.path }" class="social" title="${ social.name }" aria-label="Link to cravory's ${ social.name } account">
+                    ${Motus.Icon(social.icon)}
                 </a>
             `}).join("") }
             </menu>
@@ -135,19 +130,12 @@ function Footer(config) {
                 Subscribe to Cravory Bakery & Cafe's newsletter and discover the delightful
                 treats we have planned for you.
             </p>
-            <form class="email-form"></form>
+            <form class="email-form">
+                ${Input({ id: "emailField", labelClass: "email-input", placeholder: "Your E-mail address", icon: "mail", className: "email-field" })}
+                ${Button({ text: "Subscribe", className: "subscribe-btn" })}
+            </form>
         </div>
-
-    <!--<div class="copyright">
-        <p>&copy;2026 Cravory. All Rights Reserved</p>
-        <small class="author">Made with motion</small>
-    </div>-->
     </div>`);
-
-    footer.querySelector(".email-form").append(
-        Input({ id: "emailField", labelClass: "email-input", placeholder: "Your E-mail address", icon: "mail", className: "email-field" }),
-        Button({ text: "Subscribe", className: "subscribe-btn" })
-    );
     return footer;
 };
 
@@ -162,55 +150,96 @@ function mediaScroller(items) {
         </div>`).join("") }`;
 };
 
-function Chips() { };
+function Chips(elements) {
+    const chips = parseHTML(`
+        ${ elements.map((chip) => {
+        Button({
+            text: chip.label,
+            className: chip.className,
+            events: { click: () => { chip.func() } }
+        })
+    }).join("") }`);
+
+    return chips;
+};
 
 function Carousel(config) { };
 
-function imgDisplay(config = {}) {
-    return `
-    <figure class="${ config.className }">
-        <img src="${ config.src ? config.src : "../../Assets/Illustrations/image-placeholder.svg" }" alt="${ config.alt ?? "" }" loading="${ config.loading ?? "lazy" }"
-        ${ config.fetchpriority ? `fetchpriority="${ config.fetchpriority }"` : "" } decoding="async" 
-        ${ config.dimensions ? `width="${ config.dimensions.width }" height="${ config.dimensions.height }"` : "width=100 height=100" }>
-    </figure>`;
-};
-
-function ProductCard(product) {
-    return `<article class= "product-card" data-product-id="${ product.id }" >
-            <div class="card-header">
-                <span class="product-category">${ product.category }</span>
-                <a class="product-img" href="#/product/${ product.id }">
-                    ${ imgDisplay({ className: "product-display", src: product.img, alt: `picture of ${ product.name }` }) }
-                </a>
-            </div>
-            <div class="card-content">
-                <div class="product-specs">
-                    <h3 class="product-name">
-                        <a href="#/product/${ product.id }">${ product.name }</a>
-                    </h3>
-                    <span class="product-price">$${ product.price }</span>
+function productCard_1(product) {
+    return Motus.Column({
+        tagName: "article", className: "product-card", attributes: [`data-product-id='${ product.id }'`],
+        content: `<div class="card-header">
+            <span class="product-category">${ product.category }</span>
+            ${ Motus.ImgDisplay({
+            className: "product-display",
+            src: product.img, alt: `picture of ${ product.name }`
+        }) }
+        </div>
+        <div class="card-content">
+            <div class="column col-1">
+                <h4 class="product-name">
+                    <a href="#/products/${ product.id }">${ product.name }</a>
+                </h4>
+                <div class="product-tags">
+                ${ product.tags.map(tag => {
+            return `<span class="product-tag">${ tag }</span>`
+        }).join("") }
                 </div>
-                <menu class="card-actions"> 
-                    <div class="product-ratings">⭐</div>
-                    <button class="add-product-btn" data-product-id="${ product.id }" data-action="addToCart" aria-label="Add ${ product.name } to Cart">
-                        <span class="icon plus-icon" data-icon="plus"></span>
-                    </button>
+            </div> 
+            <div class="column col-2">
+                <span class="product-price">$${ product.price }</span>
+                <menu class="card-actions">
+                    ${ Motus.Button({
+            className: "add-product-btn", iconOnly: true, icon: "plus", action: "addToCart",
+            ariaLabel: `Add ${ product.name } to cart`, attributes: [`data-product-id='${ product.id }'`]
+        }) }
                 </menu>
             </div>
-        </article>`;
+        </div>`,
+    });
+};
+
+function productCard_2(product) {
+    return Motus.Column({
+        tagName: "article", className: "product-card", attributes: [`data-product-id="${ product.id }"`],
+        content: `<div class="card-header">
+            <span class="product-category" title="${ product.category }">${ Icon(product.category) }</span>
+            <a href="#/products/${ product.id }">
+                ${ Motus.ImgDisplay({
+            src: product.img,
+            className: "product-display", alt: `image of ${ product.name }`
+        }) }
+            </a>
+        </div>
+        <div class="product-content">
+            <div class="product-specs">
+                <h3 class="product-name">
+                    <a href="#/products/${ product.id }">
+                        ${ product.name }
+                    </a>
+                </h3>
+                <p class="product-desc">
+                    ${ product.desc === "" || !product.desc ? "No product description." : product.desc }
+                </p>
+            </div>
+            <menu class="card-actions">
+                ${ Motus.Button({ text: `Order Now ($${ product.price })`, className: "card-btn order-btn" }) }
+                ${ Motus.Button({ icon: "plus", iconOnly: true, className: "card-btn add-product-btn" }) }
+            </menu>
+        </div>`});
 };
 
 function TestimonialCard(testimonial) {
     return `
-    ${ Column({
+    ${ Motus.Column({
         tagName: "article", className: "testimonial",
         content:
             `<p class="review">${ testimonial.review }</p>
             <div class="reviewer">
-                ${ imgDisplay({ src: testimonial.img, alt: `Image of ${ testimonial.name }`, className: "reviewer-img" }) }
+                ${ Motus.ImgDisplay({ src: testimonial.img, alt: `Image of ${ testimonial.name }`, className: "reviewer-img" }) }
                 <div class="reviewer-info">
                     <h1>${ testimonial.name }</h1>
-                    ${ iterate(testimonial.rating, `<span class="icon rating-icon" data-icon="rating"></span>`) }
+                    ${ iterate(testimonial.rating, Icon("rating")) }
                 </div>
             </div>
         `}) }`
@@ -228,15 +257,18 @@ function homePage() {
             <menu class="hero-actions">
                 <a href="#/page/products-page" class="btn main-btn">
                     Order Now
-                    <span class="icon" data-icon="goArrow"></span>
+                    ${ Motus.Icon("goArrow") }
                 </a>
                 <a href="#/page/branches" class="btn secondary-btn">
                     Explore our menu
-                    <span class="icon" data-icon="foodMenu"></span>
+                    ${ Motus.Icon("foodMenu") }
                 </a>
             </menu>
         </div>
-        ${ imgDisplay({ src: config.heroImg, className: "hero-img", fetchpriority: "high", loading: "eager" }) }
+        ${ Motus.ImgDisplay({
+        src: config.heroImg, className: "hero-img",
+        fetchpriority: "high", loading: "eager"
+    }) }
     </section>
 
     <section class="features-section">
@@ -252,10 +284,14 @@ function homePage() {
         </div>
     </section>
 
-    <section class="section categories-section" id="categories">
-        <h2 class="section-header">-Products and variations-</h2>
-        <div class="categories">
-            ${ mediaScroller(config.categories) }
+    <section class="categories-section" id="categories">
+        <div class="wrapper">
+            <h2 class="section-header">
+                -Products and variations-
+            </h2>
+            <div class="categories">
+                ${ mediaScroller(config.categories) }
+            </div>
         </div>
     </section>
 
@@ -267,82 +303,80 @@ function homePage() {
     </section>
     
     <section class="newsletter-section">
-        <div class="wrapper two-column">
-            <div class="section-content">
+        <div class="wrapper two-column">  
+            ${ Motus.ImgDisplay({ className: "section-img", src: "../../Assets/Images/3d-package.webp" }) }
+            ${ Motus.Column({
+        content: `<div class="section-content">
                 <h2 class="section-header">-Get The Daily Dough-</h2>
                 <p class="section-text">
                     Subscribe and experience the convenience of freshly baked goods delivered
                     right to your doorstep every day.
                 </p>
-                <a href="" class="secondary-btn btn">
-                    Learn More
-                    <span class="icon" data-icon="arrowRight"></span>
-                </a>
             </div>
-            <div class="column">
-                ${ imgDisplay({ className: "section-img", src: "../../Assets/Images/3d-package.webp" }) }
-                <form class="email-form">
-                    <label for="emailField" class="email-input">
-                        <span class="icon mail-icon" data-icon="mail"></span>
-                        <input type="text" placeholder="Your E-mail address" id="emailField" class="email-field">
-                    </label>
-                    <button type="button" class="subscribe-btn">
-                        <span class="text">Subscribe</span>
-                    </button>
-                </form>
-            </div>
+            <form class="email-form">
+                ${ Motus.Input({ id: "emailField", className: "email-field", labelClass: "email-input", placeholder: "Your E-mail address", icon: "mail" }) }
+                ${ Motus.Button({ className: "subscribe-btn", text: "Subscribe" }) }
+            </form>`
+    }) }
         </div>
     </section>
 
     <section class="products-section" id="products">
     <div class="wrapper products">
         <h2 class="section-header spaced">
-            -Most Popular Products-
+            -Featured Products-
             <a href="#/menu" class="btn view-btn">
                 View Menu
-                <span class="icon" data-icon="arrowRight"></span>
+                ${ Motus.Icon("arrowRight") }
             </a>
         </h2>
         <div class="products-grid">
             ${ config.products.filter(product => product.popular).map((product) => {
-        return ProductCard(product)
+        return productCard_2(product)
     }).join("") }
         </div>
     </div>
     </section>
     
-    <section class="about-section two-column" id="about">
-        ${ imgDisplay({ className: "about-img", src: config.aboutImg }) }
-        <div class="section-content">
-            <h2 class="section-header">Baked Fresh For You, Straight From The Oven</h2>
-            <p class="section-text">
-                From our oven to your doorstep, each bite is a testament to our commitment to
-                quality and taste with every order. Experience the joy of indulging in bakery treats that are both
-                comforting and delicious, making every moment a celebration of flavor.
-            </p>
-            <a href="" class="secondary-btn btn">
-                Read More
-                <span class="icon" data-icon="arrowRight"></span>
-            </a>
+    <section class="testimonials-section" id="testimonials">
+        <span class="mark">${Icon("squareQuote")}</span>
+        <div class="wrapper">
+            <h2 class="section-header">-What our customers say-</h2>
+            ${ Motus.View({
+                viewHeight: "100%",
+                content: Motus.Slider(config.testimonials, {
+                    slidesPerView: 3, spaceBetween: 2, sliderHeight: "300px", noDisplay: "indicators",
+                    width: "1000px", height: "400px", markup: (testimonial) => { return TestimonialCard(testimonial) }
+                })
+            }) }
         </div>
     </section>
     
-    <section class="testimonials-section" id="testimonials">
-        ${ Slider(config.testimonials, {
-        slidesPerView: 1, spaceBetween: 0, sliderHeight: "200px", noDisplay: "indicators",
-        width: "400px", height: "500px", markup: (testimonial) => { return TestimonialCard(testimonial) }
-    }) }
-    </section>`)
+    <section class="about-section" id="about">
+        <div class="wrapper two-column">
+            ${ Motus.ImgDisplay({ className: "about-img", src: config.aboutImg }) }
+            <div class="section-content">
+                <h2 class="section-header">Baked Fresh For You, Straight From The Oven</h2>
+                <p class="section-text">
+                    From our oven to your doorstep, each bite is a testament to our commitment to
+                    quality and taste with every order. Experience the joy of indulging in bakery treats that are both
+                    comforting and delicious, making every moment a celebration of flavor.
+                </p>
+                <a href="" class="secondary-btn btn">
+                    Read More
+                    ${ Motus.Icon("arrowRight") }
+                </a>
+            </div>
+        </div>
+    </section>`);
 };
 
 function router() { };
 
 function renderApp() {
-    $("site").append(homePage());
     $("siteHeader").append(NavBar(config));
     $("siteFooter").append(Footer(config));
-    initializeIcons(document);
-    initializeActions(document, actions);
+    init_engine({ actions: actions }, [homePage()]);
 };
 
 renderApp();

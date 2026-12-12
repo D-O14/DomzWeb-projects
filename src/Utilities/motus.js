@@ -1,4 +1,3 @@
-import "@styles/base/base.css";
 import { runtime } from "./runtime.js";
 import Icon  from "../components/icon/icon.js";
 import Button from "../components/button/button.js";
@@ -8,9 +7,11 @@ import { initializeIcons } from "@assets/Icons/icons.js";
 import MediaGroup from "../components/media/mediaGroup/mediaGroup.js";
 import { View, HStack, VStack, Column } from "../components/layouts/layout.js";
 import MediaScroller from "../components/media/mediaScroller/mediaScroller.js";
+import Slider from "../components/sliders/slider/slider.js"
 import { initializeActions, parseHTML, setAttributes, attachEvents } from "@utils/DOM.js";
 
 globalThis.Motus = {
+    Slider,
     View, Input, Button, HStack, VStack, Column,
     MediaGroup, MediaScroller, ImgDisplay, Icon,
 
@@ -27,6 +28,8 @@ Object.assign(globalThis, globalThis.Motus);
 
 export function init_engine(config = {}, content = []) {
     let root = document.getElementById("app") || document.getElementById("site");
+    const appHeader = document.querySelector("header");
+    const appFooter = document.querySelector("footer");
 
     if (Array.isArray(config)) { 
         content = config;

@@ -1,4 +1,4 @@
-import { runtime } from "@utils/runtime.js";
+import { parseHTML, setAttributes, attachEvents } from "@utils/DOM.js";
 import Icon from "../../icon/icon";
 
 /**
@@ -13,7 +13,7 @@ export default function Input(config = {}) {
           ${ Icon(config.icon ?? "caret") }
           <input ${ config.value ? `value="${ config.value }"` : "" } type="${ config.type ?? "text" }" placeholder="${ config.placeholder ?? "input here" }" id="${ config.id }" 
           ${ config.name ? `name="${ config.name }"` : "" } class="${ config.className }"  ${ config.required ? "required" : "" } 
-          ${ runtime.setAttributes(config.attributes) }>
+          ${ setAttributes(config.attributes) }>
           ${ config.required ? `<span class="error" id="error-${ config.id }" aria-live="polite"></span>` : "" }
       </label>`);
 
@@ -67,6 +67,6 @@ export default function Input(config = {}) {
 
     field.clear = function clear() { inputElement.value = "" };
 
-    runtime.attachEvents(inputElement, config.events);
+    attachEvents(inputElement, config.events);
     return field;
 };

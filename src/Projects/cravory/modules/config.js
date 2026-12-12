@@ -27,13 +27,13 @@ export const config = {
         { icon: "people", header: "5k+", small: "Happy Customers", content: "And counting..." },
     ],
     products: [
-        { id: "matcha-latte", name: "Matcha Latte", price: 4.20, category: "Coffee", desc: "", img: "", stars: "" },
-        { id: "capuccino", name: "Capuccino", price: 3.80, category: "Coffee", desc: "", img: "https://res.cloudinary.com/rkevllcx/image/upload/f_auto,q_auto/coffee-glass", stars: "", popular: true },
-        { id: "iced-latte", name: "Iced Latte", price: 4.00, category: "Cold Drink", desc: "", img: "../../Assets/Images/side-view-macchiato.webp", stars: "", popular: true },
-        { id: "mocha-frappe", name: "Mocha Frappe", price: 4.80, category: "Coffee", desc: "", img: "../../Assets/Images/spiced-latte.webp", stars: "", popular: true },
-        { id: "choco-cake", name: "Chocolate Cake", price: 3.25, category: "Sweets", desc: "", img: "../../Assets/Images/seasoned-cappucino.webp", stars: "", popular: true },
-        { id: "caramel-macchiato", name: "Caramel Macchiato", price: 4.50, category: "Cold Drink", desc: "", img: "../../Assets/Images/chocolate-drink.webp", stars: "", popular: true },
-        { id: "strawberry-cake", name: "Strawberry-topped Cake", price: 3.45, category: "Sweets", desc: "", img: "../../Assets/Images/cup-cappuccino.webp", stars: "", popular: true },
+        { id: "matcha-latte", name: "Matcha Latte", price: 4.0, category: "coffee", desc: "A sweet, fluffy bread with a rich maple flavor.", img: "", ratings: "", tags: ["Creamy", "Cocoa", "Coffee"], },
+        { id: "mocha-frappe", name: "Mocha Frappe", price: 4.0, category: "coffee", desc: "A sweet, fluffy bread with a rich maple flavor.", img: "../../Assets/Images/spiced-latte.webp", ratings: "", tags: ["Creamy", "Cocoa", "Coffee"], popular: true },
+        { id: "choco-cake", name: "Chocolate Cake", price: 3.5, category: "croissant", desc: "A sweet, fluffy bread with a rich maple flavor.", img: "../../Assets/Images/seasoned-cappucino.webp", ratings: "", tags: ["Creamy", "Cocoa", "Coffee"], popular: true },
+        { id: "iced-latte", name: "Iced Latte", price: 4.00, category: "coffee", desc: "A sweet, fluffy bread with a rich maple flavor.", img: "../../Assets/Images/side-view-macchiato.webp", ratings: "", tags: ["Creamy", "Cocoa", "Coffee"], popular: true },
+        { id: "strawberry-cake", name: "Iced Coffee", price: 3.5, category: "croissant", desc: "A sweet, fluffy bread with a rich maple flavor.", img: "../../Assets/Images/coffee-mug.webp", ratings: "", tags: ["Creamy", "Cocoa", "Coffee"], popular: true },
+        { id: "caramel-macchiato", name: "Macchiato", price: 4.0, category: "coffee", desc: "A sweet, fluffy bread with a rich maple flavor.", img: "../../Assets/Images/chocolate-drink.webp", ratings: "", tags: ["Creamy", "Cocoa", "Coffee"], popular: true },
+        { id: "capuccino", name: "Capuccino", price: 3.0, category: "coffee", desc: "A sweet, fluffy bread with a rich maple flavor.", img: "https://res.cloudinary.com/rkevllcx/image/upload/f_auto,q_auto/coffee-glass", ratings: "", tags: ["Creamy", "Cocoa", "Coffee"], popular: true },
     ],
     categories: [
         { id: "specials", name: "Specials", img: "../../Assets/Images/3d-croissant.webp" },
@@ -62,7 +62,7 @@ export const config = {
         },
         {
             name: "Amy Brown", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Beautiful work with those eggless cakes of theirs. 
-            Oh, and their kit kat cake was truly impressive as well. 5 stars!"`, rating: 5
+            Oh, and their kit kat cake was truly impressive as well. 5 ratings!"`, tags: ["Creamy", "Cocoa", "Coffee"], rating: 5
         },
         {
             name: "Jessica Maltesers", img: "../../Assets/Images/hotel-pool-night.webp", review: `"The sourdough bread is to die for! 

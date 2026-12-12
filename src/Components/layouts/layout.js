@@ -14,9 +14,10 @@ export function View(config = {}) {
     };
 
     const view = parseHTML(`<${ config.tagName ?? "div" } class="view-box ${ config.className ?? "" }" 
-    style="display: flex;${ setStyles() }" ${ setAttributes(config.attributes) }></${ config.tagName ?? "div" }>`);
+    style="display: flex; height: 100dvh;${ setStyles() }" ${ setAttributes(config.attributes) }>
+        ${config.content}
+    </${ config.tagName ?? "div" }>`);
 
-    view.append(config.content);
     return view;
 };
 
@@ -28,10 +29,12 @@ export function Column(config = {}) {
         ].join("");
     };
 
-    return `<${ config.tagName ?? "div" } class="column ${ config.className ?? "" }" 
+    const column = parseHTML(`<${ config.tagName ?? "div" } class="column ${ config.className ?? "" }" 
     style="display: flex; flex-direction: column; ${ setStyles() }" ${ setAttributes(config.attributes) }>
         ${ config.content }
-    </${ config.tagName ?? "div" }>`;
+    </${ config.tagName ?? "div" }>`);
+
+    return column;
 };
 
 export function VStack(config = {}) {
@@ -44,10 +47,12 @@ export function VStack(config = {}) {
         ].join("");
     };
 
-    return `<div class="${ config.className ?? "" } vertically-stacks" 
+    const vstack = parseHTML(`<div class="${ config.className ?? "" } vertically-stacks" 
     style="${ setStyles() }">
-        ${ config.children }
-    </div>`;
+        ${ config.content }
+    </div>`);
+
+    return vstack;
 };
 
 export function HStack(config = {}) {
@@ -60,8 +65,10 @@ export function HStack(config = {}) {
         ].join("");
     };
 
-    return `<div class="${ config.className ?? "" } horizontally-stacks" 
+    const hstack = parseHTML(`<div class="${ config.className ?? "" } horizontally-stacks" 
     style="gap: ${ config.spaceBetween }; align-items: ${ config.position }; ${ setStyles() }">
-        ${ config.children }
-    </div>`;
+        ${ config.content }
+    </div>`);
+
+    return hstack;
 };

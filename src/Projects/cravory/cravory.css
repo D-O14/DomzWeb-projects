@@ -38,9 +38,12 @@
         background: hsl(from var(--apricot) h s l / .5);
     }
 
-    section:nth-of-type(even) {
-        background: var(--coffee);
-        color: hsl(from var(--apricot) h s calc(l + 15));
+    section {
+        position: relative;
+    }
+
+    section:not(.hero-section) {
+        border-bottom: 1px solid var(--camel);
     }
 
     menu {
@@ -110,7 +113,6 @@
 
 @layer components {
 
-    .about-section,
     .hero-section,
     .section,
     .wrapper {
@@ -121,8 +123,11 @@
     }
 
     .section-header {
+        display: flex;
         line-height: 1.5;
+        align-items: center;
         letter-spacing: .05em;
+        justify-content: center;
         font-family: "Merriweather";
         font-size: clamp(1.5rem, 2rem, 1.25rem);
     }
@@ -177,16 +182,16 @@
         background: none;
         color: var(--coffee);
         border: 1px solid var(--coffee);
-    }
 
-    .secondary-btn:hover {
-        scale: .95;
-        color: var(--apricot);
-        border-color: transparent;
-        background: var(--coffee);
+        &:hover {
+            scale: .95;
+            color: var(--apricot);
+            border-color: transparent;
+            background: var(--coffee);
 
-        & span svg {
-            transform: translateX(5px);
+            & span svg {
+                transform: translateX(5px);
+            }
         }
     }
 
@@ -194,19 +199,19 @@
         gap: 1em;
         font-size: 14px;
         background: none;
-        color: var(--apricot);
+        color: var(--coffee);
 
         & span {
             padding: .25em;
             border-radius: 5rem;
-            border: 1px solid var(--apricot);
+            border: 1px solid var(--coffee);
 
             &:hover {
                 scale: .95;
-                background: var(--apricot);
+                background: var(--coffee);
 
                 & svg {
-                    stroke: var(--coffee);
+                    stroke: var(--apricot);
                 }
             }
         }
@@ -281,6 +286,15 @@
         }
     }
 
+    .mark svg {
+        top: 25px;
+        left: 20px;
+        width: 4em;
+        height: 4em;
+        opacity: .5;
+        position: absolute;
+    }
+
     @scope(.site-header) {
         :scope {
             top: 0;
@@ -317,6 +331,10 @@
             color: var(--coffee);
             position: relative;
             font-family: none;
+
+            & .croissant-icon svg {
+                stroke: var(--apricot);
+            }
 
             & .coffee-icon {
                 top: 10px;
@@ -578,10 +596,6 @@
     }
 
     @scope(.specials-section) {
-        .section-header {
-            color: var(--apricot);
-        }
-
         :scope {
             min-height: 60dvh;
         }
@@ -592,6 +606,15 @@
             background: hsl(from var(--apricot) h s l / .5);
         }
 
+        .wrapper {
+            width: 70%;
+
+            & .section-img {
+                width: 400px;
+                height: 300px;
+            }
+        }
+
         .column {
             & .email-form {
                 & .email-input {
@@ -599,6 +622,12 @@
 
                     & input {
                         color: var(--coffee);
+
+                        &:-webkit-autofill {
+                            border: none;
+                            -webkit-text-fill-color: var(--coffe);
+                            -webkit-box-shadow: 0 0 0 1000px var(--apricot) inset;
+                        }
 
                         &::placeholder {
                             color: var(--coffee);
@@ -622,102 +651,299 @@
     }
 
     @scope(.products-section) {
-        .section-header {
-            color: var(--apricot);
-        }
-
         .products-grid {
             display: grid;
-            row-gap: 1.5em;
+            row-gap: 2em;
             column-gap: 2em;
             margin-top: 20px;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-rows: 400px;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 
             & .product-card {
-                display: flex;
-                position: relative;
+                width: 100%;
+                overflow: hidden;
                 border-radius: .5rem;
-                flex-direction: column;
-                border: 1px solid hsl(0, 0%, 80%);
-                /*box-shadow: 1px 1px 2px var(--camel);*/
+                box-shadow: 0 1px 1px var(--camel);
 
-                & .card-content {
-                    flex: 1;
+                & .card-header {
+                    height: 80%;
                     position: relative;
-                    padding-block: .75em;
-                    padding-inline: .5em;
 
-                    & .card-actions {
-                        width: 92%;
-                        bottom: 6px;
-                        display: flex;
+                    & .product-category {
+                        top: 0px;
+                        z-index: 1;
+                        right: -3px;
+                        height: 40px;
+                        font-size: 12px;
+                        font-weight: 600;
+                        padding: .5em 1em;
                         position: absolute;
-                        align-items: start;
-                        justify-content: space-between;
+                        align-items: center;
+                        display: inline-flex;
+                        color: var(--apricot);
+                        max-width: fit-content;
+                        justify-content: center;
+                        background: var(--coffee);
+                        text-transform: capitalize;
+                        border-bottom-left-radius: .5em;
+                        border-bottom-right-radius: .5em;
+                    }
 
+                    & .product-display {
+                        height: 100%;
+                        cursor: pointer;
+                        overflow: hidden;
+                        border-radius: .75rem;
 
-                        & .add-product-btn {
-                            border-radius: 5rem;
-                            padding: .35em .35em;
-                            background: hsl(159, 44%, 14%);
+                        & img {
+                            height: inherit;
+                            border-radius: inherit;
+                        }
 
-                            & span {
-                                display: inline-flex;
-                                align-items: center;
-                                justify-content: center;
-                            }
-
-                            & svg {
-                                width: 16px;
-                                height: 16px;
-                                stroke: hsl(0, 0%, 100%);
-                            }
+                        &:hover img {
+                            transform: scale(1.1);
                         }
                     }
                 }
 
+                & .product-content {
+                    gap: 1em;
+                    display: flex;
+                    padding: .25em .5em;
+                    flex-direction: column;
+
+                    & .product-specs {
+                        gap: .5em;
+                        display: flex;
+                        flex-direction: column;
+
+                        & .product-name a {
+                            font-size: 22px;
+                            font-weight: 500;
+                            color: var(--coffee);
+                        }
+
+                        & .product-desc {
+                            color: hsl(from var(--camel) h calc(s + 8) l);
+                        }
+                    }
+
+                    & .card-actions {
+                        gap: .5em;
+                        display: flex;
+                        align-items: center;
+
+                        & .card-btn {
+                            font-weight: 500;
+                            border-radius: 5rem;
+                            letter-spacing: .25px;
+                            color: var(--apricot);
+                            background: var(--coffee);
+                            text-transform: uppercase;
+                        }
+
+                        & .order-btn {
+                            flex: 1;
+                            padding: .65em .75em;
+                        }
+
+                        & .add-product-btn {
+                            padding: .45em .5em;
+                            justify-content: center;
+                        }
+                    }
+                }
+            }
+
+            /* Styles for product card 2 */
+
+            /*& .product-card {
+                width: 100%;
+                padding: .25em;
+                padding-top: .5em;
+                border-radius: 1rem;
+                background: var(--coffee);
+                box-shadow: 0 4px 4px var(--camel);
+
                 & .card-header {
-                    height: 70%;
-                }
+                    height: 80%;
+                    position: relative;
 
-                & .product-category {
-                    top: -10px;
-                    left: -20px;
-                    z-index: 1;
-                    font-size: 12px;
-                    font-weight: 600;
-                    padding: .5em 1em;
-                    position: absolute;
-                    border-radius: 5rem;
-                    max-width: fit-content;
-                    color: hsl(0, 0%, 100%);
-                    text-transform: capitalize;
-                    background: hsl(159, 44%, 14%);
-                }
+                    & .product-category {
+                        top: -15px;
+                        z-index: 1;
+                        right: -20px;
+                        font-size: 12px;
+                        font-weight: 600;
+                        padding: .5em 1em;
+                        position: absolute;
+                        border-radius: 5em;
+                        color: var(--apricot);
+                        max-width: fit-content;
+                        background: var(--coffee);
+                        text-transform: capitalize;
+                    }
 
-                & .product-display {
-                    width: 100%;
-                    height: 100%;
-                    overflow: hidden;
-                    border-radius: .5rem;
+                    & .product-display {
+                        height: 100%;
+                        overflow: hidden;
+                        border-radius: 1rem;
+                        background: var(--apricot);
 
-                    &:hover img {
-                        transform: scale(1.1);
+                        &:hover img {
+                            transform: scale(1.1);
+                        }
+
+                        & img {
+                            height: inherit;
+                            border-radius: inherit;
+                        }
                     }
                 }
 
-                & .product-specs {
-                    gap: .75em;
-                    height: 100%;
+                & .card-content {
+                    width: 100%;
                     display: flex;
-                    align-items: start;
+                    padding: .5em 1em;
+                    align-items: center;
                     justify-content: space-between;
 
-                    & .product-name {
-                        font-weight: 400;
-                        font-size: .95rem;
+                    & .column {
+                        display: flex;
+                        flex-grow: 1;
+                        margin-top: 10px;
+                        margin-bottom: 5px;
+                        align-items: start;
+                        flex-direction: column;
+                        justify-content: space-between;
+                    }
+
+                    & .col-1 {
+                        gap: .75em;
+
+                        & .product-name {
+                            font-size: 20px;
+                            font-weight: 400;
+                            margin-bottom: 10px;
+                            color: hsl(43, 50%, 100%);
+                        }
+
+                        & .product-tags {
+                            gap: .5em;
+                            width: 100%;
+                            display: flex;
+
+                            & .product-tag {
+                                flex: 1;
+                                width: 100%;
+                                font-size: 10px;
+                                text-wrap: nowrap;
+                                text-align: center;
+                                padding: .45em .5em;
+                                border-radius: .45rem;
+                                color: var(--coffee);
+                                text-transform: capitalize;
+                                background: var(--apricot);
+                            }
+                        }
+                    }
+
+                    & .col-2 {
+                        gap: 1em;
+                        align-items: flex-end;
+
+                        & .product-price {
+                            font-size: 24px;
+                            color: hsl(43, 50%, 100%);
+                        }
+
+                        & .product-ratings {
+                            gap: .25em;
+                            display: flex;
+                        }
+
+                        .card-actions {
+                            & .add-product-btn {
+                                font-size: 1rem;
+                                font-weight: 600;
+                                border-radius: 5rem;
+                                padding: .35em .45em;
+                                background: var(--apricot);
+                                border: 1px solid transparent;
+
+                                & svg {
+                                    width: 16px;
+                                    height: 16px;
+                                }
+                            }
+                        }
                     }
                 }
+            }  Styles for product card 1 */
+        }
+    }
+
+    @scope(.testimonials-section) {
+        :scope {
+            background: var(--coffee);
+            border-bottom-color: var(--apricot);
+
+            & .section-header {
+                display: flex;
+                align-items: center;
+                color: var(--apricot);
+                justify-content: center;
+            }
+
+            & .mark svg {
+                stroke: var(--camel);
+            }
+        }
+
+        .testimonial {
+            gap: 1em;
+            display: flex;
+            padding: 1em 2em;
+            align-items: start;
+            color: var(--brown);
+            border-radius: .5rem;
+            background: hsl(from var(--apricot) h calc(s - 10) l);
+        }
+
+        .reviewer-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 5rem;
+        }
+
+        .review {
+            height: 100%;
+            max-width: 60ch;
+        }
+
+        .reviewer {
+            gap: 1em;
+            display: flex;
+            align-items: center;
+
+            & .reviewer-info {
+                & h1 {
+                    font-size: 18px;
+                    font-weight: normal;
+                }
+
+                & svg {
+                    width: 16px;
+                    height: 16px;
+                }
+            }
+        }
+
+        .slider-controls {
+
+            & .slider-btn {
+                padding: .5em 1em;
+                background: var(--brown);
             }
         }
     }
@@ -725,6 +951,7 @@
     @scope(.about-section) {
         :scope {
             gap: 5em;
+            background: hsl(from var(--apricot) h s l / .5);
         }
 
         .about-img {
@@ -737,7 +964,6 @@
     @scope(.site-footer) {
         :scope {
             padding: 60px;
-            margin-top: 30px;
             background: var(--coffee);
             color: hsl(from var(--apricot) h s calc(l + 8));
 
@@ -799,7 +1025,7 @@
             }
         }
 
-        .social-icon {
+        .social .icon {
             padding: .5em .5em;
             border-radius: 5rem;
             display: inline-flex;
@@ -819,53 +1045,6 @@
             & svg {
                 fill: var(--coffee);
             }
-        }
-    }
-
-    .testimonial {
-        gap: 1em;
-        display: flex;
-        padding: 1em 2em;
-        align-items: start;
-        color: var(--brown);
-        border-radius: .5rem;
-        background: hsl(from var(--apricot) h calc(s - 10) l);
-    }
-
-    .reviewer-img {
-        width: 50px;
-        height: 50px;
-        border-radius: 5rem;
-    }
-
-    .review {
-        height: 100%;
-        max-width: 60ch;
-    }
-
-    .reviewer {
-        gap: 1em;
-        display: flex;
-        align-items: center;
-
-        & .reviewer-info {
-            & h1 {
-                font-size: 18px;
-                font-weight: normal;
-            }
-
-            & svg {
-                width: 16px;
-                height: 16px;
-            }
-        }
-    }
-
-    .slider-controls {
-
-        & .slider-btn {
-            padding: .5em 1em;
-            background: var(--brown);
         }
     }
 }
@@ -945,6 +1124,13 @@
     .products-grid {
         grid-template-rows: repeat(2, 300px);
     }
+
+    .newsletter-section {
+        & .two-column {
+            align-items: center;
+            justify-content: center;
+        }
+    }
 }
 
 @media screen and (max-width: 700px) {
@@ -1001,6 +1187,12 @@
         }
     }
 
+    .logo {
+        & .croissant-icon svg {
+            stroke: var(--coffee);
+        }
+    }
+
     .hamburger {
         & .navbar {
             right: 0;
@@ -1029,7 +1221,7 @@
     }
 
     .section-header {
-        font-size: clamp(1rem, 2rem, .75rem);
+        font-size: clamp(1.75rem, 2rem, 1.5rem);
     }
 
     .section-text {
@@ -1104,7 +1296,6 @@
     .products-grid {
         row-gap: 1em;
         column-gap: .75em;
-        grid-template-columns: repeat(2, 150px);
     }
 
     .product-category {

@@ -122,5 +122,6 @@ export default function Dialog(config = {}) {
         dialog.className = config.className ?? variant.className;
     };
 
+    runtime.attachEvents(dialog, config.events);
     return dialog;
 };

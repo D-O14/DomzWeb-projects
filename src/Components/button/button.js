@@ -1,4 +1,5 @@
-import { runtime } from "@utils/runtime.js";
+//import { runtime } from "@utils/runtime.js";
+import { parseHTML, attachEvents, setAttributes } from "@utils/DOM.js"
 
 /**
  * Creates a modifiable button component that handles its own event listeners.
@@ -34,10 +35,10 @@ export default function Button(config = {}) {
         }
     };
 
-    const button = runtime.parseHTML(`<button type="${ config.type ?? "button" }" ${ config.iconOnly ? `aria-label="${ config.text ?? config.ariaLabel }"` : "" } 
+    const button = parseHTML(`<button type="${ config.type ?? "button" }" ${ config.iconOnly ? `aria-label="${ config.text ?? config.ariaLabel }"` : "" } 
         class="${ config.className ?? "motus-btn" }"  ${ config.id ? `id="${ config.id }"` : "" }
         ${ config.disabled ? `disabled` : "" } ${ config.action ? `data-action="${ config.action }"` : "" } 
-        ${ config.attributes ? config.attributes.map((attr) => { return attr }).join(" ") : "" }>
+        ${ setAttributes(config.attributes) }>
         ${ config.iconOnly ?
             `<span class="icon ${ config.icon }-icon" data-icon="${ config.icon ?? "" }"></span >` :
             `<span class="text">${ config.text ?? "Button" }</span>
@@ -47,6 +48,6 @@ export default function Button(config = {}) {
         ${ config.loader ? `<span class="loader"></span>` : "" }
     </button>`);
 
-    runtime.attachEvents(button, config.events);
+    attachEvents(button, config.events);
     return button;
 };
