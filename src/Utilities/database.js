@@ -8,5 +8,16 @@ export function getStore(db, storeName, mode) {
 
 /* LocalStorage */
 
-export function save(store, data) { localStorage.setItem(store, JSON.stringify(data)) };
-export function read(store, placeholder=[]) { return JSON.parse(localStorage.getItem(store)) || placeholder };
+export function save(storeName, data) {
+    localStorage.setItem(storeName,
+        JSON.stringify(data instanceof Set ? [...data] : data))
+};
+
+export function read(storeName, placeholder = []) {
+    const data = JSON.parse(localStorage.getItem(storeName));
+    
+    if (data === null) return placeholder;
+    if (placeholder instanceof Set) return new Set(data);
+
+    return data;
+};

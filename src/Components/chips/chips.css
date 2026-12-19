@@ -1,0 +1,73 @@
+.chips-container {
+    position: relative;
+}
+
+.chips {
+    gap: .5em;
+    display: flex;
+    max-width: 1000px;
+    overflow-x: auto;
+    padding: 1em 2em;
+    align-items: center;
+    border-radius: .5rem;
+    background: hsl(0, 0%, 100%);
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.chip {
+    white-space: nowrap;
+    border-radius: 5rem;
+    background: hsl(247, 69%, 97%);
+    border-color: hsl(246, 53%, 89%);
+}
+
+.scroll-control {
+    top: 0px;
+    width: 80px;
+    height: 100%;
+    display: flex;
+    position: absolute;
+    align-items: center;
+    border-radius: .5rem;
+
+    & .scroll-btn {
+        margin-left: 15px;
+        padding: .5em .65em;
+        border-radius: 5rem;
+        background: none;
+
+        &:hover {
+            background: hsl(249, 64%, 96%);
+        }
+    }
+
+    &:first-child {
+        left: 0;
+        background: linear-gradient(90deg, hsl(0, 0%, 100%) 70%, transparent);
+    }
+
+    &:last-child {
+        right: 0;
+        background: linear-gradient(-90deg, hsl(0, 0%, 100%) 70%, transparent);
+    }
+}
+
+.active {
+    color: hsl(0, 10%, 96%);
+    background: hsl(228, 84%, 53%);
+    border-color: hsl(250, 100%, 80%);
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media screen and (max-width: 700px) {
+    .chips {
+        max-width: 480px;
+    }
+}

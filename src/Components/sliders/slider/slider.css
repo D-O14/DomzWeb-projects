@@ -37,6 +37,7 @@ img {
     gap: 1em;
     display: grid;
     overflow-x: auto;
+    touch-action: pan-y;
     border-radius: .5rem;
     grid-auto-flow: column;
     scroll-behavior: smooth;
@@ -67,7 +68,6 @@ img {
     position: absolute;
     align-items: center;
     justify-content: space-between;
-
 
     & .slider-btn {
         padding: .5em .5em;
@@ -112,6 +112,14 @@ img {
     background: hsl(0, 0%, 80%);
 }
 
+.no-display {
+    display: none;
+}
+
+.vertical{
+    touch-action: pan-x;
+}
+
 @media screen and (max-width: 700px) {
     .slider {
         max-width: 400px;
@@ -121,8 +129,4 @@ img {
             grid-auto-columns: 100%;
         }
     }
-}
-
-.no-display{
-    display: none;
 }

@@ -37,10 +37,14 @@ export const config = {
     ],
     categories: [
         { id: "specials", name: "Specials", img: "../../Assets/Images/3d-croissant.webp" },
-        { id: "p&s", name: "Pastries & Sweets", img: "../../Assets/Images/3d-doughnut.webp" },
+        { id: "pastries&sweets", name: "Pastries & Sweets", img: "../../Assets/Images/3d-doughnut.webp" },
         { id: "cookies", name: "Cookies", img: "../../Assets/Images/3d-choco-cookie.webp" },
         { id: "cakes", name: "Cakes", img: "../../Assets/Images/cupcake.webp" },
         { id: "breads", name: "Breads", img: "../../Assets/Images/3d-bread-slices.webp" },
+        { id: "desserts", name: "Desserts", img: "../../Assets/Images/cafe-desserts.jpg" },
+        { id: "beverages", name: "Beverages", img: "../../Assets/Images/cafe-beverages.jpg" },
+        { id: "breakfast&light_bites", name: "Breakfast & Light Bites", img: "../../Assets/Images/cafe-light-bites.jpg" },
+        { id: "snacks", name: "Snacks", img: "../../Assets/Images/cafe-snacks.jpg" },
     ],
     resources: [
         { anchor: "Contact Us", path: "#" },
@@ -51,29 +55,29 @@ export const config = {
     ],
     testimonials: [
         {
-            name: "Sarah Khali", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Cravory is my happy place!
+            name: "Sarah Khali", img: "../../Assets/Images/person-6.webp", review: `"Cravory is my happy place!
             The coffee is amazing, the vibe is cozy,
             and the staff are always friendly.
             Highly recommend!`, rating: 5
         },
         {
-            name: "David Rawls", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Best Pastries in town! 
+            name: "David Rawls", img: "../../Assets/Images/person-2.webp", review: `"Best Pastries in town! 
             Love their chocolate croissant and cinnamon swirl."`, rating: 5
         },
         {
-            name: "Amy Brown", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Beautiful work with those eggless cakes of theirs. 
+            name: "Amy Brown", img: "../../Assets/Images/person-3.webp", review: `"Beautiful work with those eggless cakes of theirs. 
             Oh, and their kit kat cake was truly impressive as well. 5 ratings!"`, tags: ["Creamy", "Cocoa", "Coffee"], rating: 5
         },
         {
-            name: "Jessica Maltesers", img: "../../Assets/Images/hotel-pool-night.webp", review: `"The sourdough bread is to die for! 
+            name: "Jessica Maltesers", img: "../../Assets/Images/person-4.webp", review: `"The sourdough bread is to die for! 
             Fresh, soft, and full of flavor.`, rating: 5
         },
         {
-            name: "Sophia Liberty", img: "../../Assets/Images/hotel-pool-night.webp", review: `"Cravory never disappoints.
+            name: "Sophia Liberty", img: "../../Assets/Images/person-5.webp", review: `"Cravory never disappoints.
             Top-notch quality, taste, and service."`, rating: 5
         },
         {
-            name: "Michael Stewart", img: "../../Assets/Images/hotel-pool-night.webp", review: `"I always order my custom cakes fom them.
+            name: "Michael Stewart", img: "../../Assets/Images/person-1.webp", review: `"I always order my custom cakes fom them.
             Always perfect for every occasion"`, rating: 5
         },
     ],

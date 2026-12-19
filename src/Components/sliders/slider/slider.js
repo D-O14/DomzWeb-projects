@@ -7,11 +7,12 @@ const root = document.documentElement;
 export default function Slider(slides = [], config = {}) {
     config = {
         loops: true,
-        /*events: {
+        events: {
             mousedown: (e) => { lifecycles.dragStart(e) },
             mousemove: (e) => { lifecycles.dragging(e) },
-        },*/
+        },
         autoSlides: false,
+        scrollMode: "horizontal",
         ...config
     };
 
@@ -49,7 +50,7 @@ export default function Slider(slides = [], config = {}) {
         dragStart: (event) => {
             state.isDragging = true;
             state.startX = event.pageX;
-            slider.classList.add("dragging");
+            sliderElement.classList.add("dragging");
             state.startScrollLeft = sliderElement.scrollLeft;
         },
 
@@ -60,13 +61,12 @@ export default function Slider(slides = [], config = {}) {
 
         dragStop: () => {
             state.isDragging = false;
-            slider.classList.remove("dragging");
+            sliderElement.classList.remove("dragging");
         },
 
         startAutoSlide: () => {
             if (state.timeoutId) return;
             state.timeoutId = setInterval(() => {
-                console.log("*Slides automatically*");
                 sliderElement.scrollBy({
                     left: config.slidesPerView,
                     behavior: "smooth"
@@ -78,25 +78,38 @@ export default function Slider(slides = [], config = {}) {
             clearInterval(state.timeoutId);
             state.timeoutId = null;
         },
+
+        navigate: () => {
+            let scrollValue = Math.round(sliderElement.scrollLeft);
+            const buttons = document.querySelectorAll(".slider-btn");
+            let scrollableWidth = sliderElement.scrollWidth - sliderElement.clientWidth;
+            scrollValue > 0 ? buttons[0].classList.remove("hidden") : buttons[0].classList.add("hidden");
+            scrollableWidth > scrollValue ? buttons[1].classList.remove("hidden") : buttons[1].classList.add("hidden");
+        },
     };
 
-    const views = {
-        vertical: () => { return parseHTML(``) },
-        horizontal: () => { return parseHTML(``) },
-        bidirectional: () => { return parseHTML(``) }
-    };
-
-    const mode = config.scrollMode ?? "horizontal";
-
-    //const slider = views[mode]();
     const slider = parseHTML(`
     <div class="slider">
-        <div class="slides">
+        <div class="slides ${ config.scrollMode === "vertical" ? "vertical" : "" }">
         ${ slides.map(slide => config.markup(slide)).join("") }
         </div>
         <menu class="slider-controls">
-            ${ Button({ className: "slider-btn prev-slide-btn", ariaLabel: "Move to previous slide", iconOnly: true, icon: "arrowLeft", events: { click() { lifecycles.slideTo(-1) } } }) }
-            ${ Button({ className: "slider-btn next-slide-btn", ariaLabel: "Move to next slide", iconOnly: true, icon: "arrowRight", events: { click() { lifecycles.slideTo(1) } } }) }
+            ${ Button({
+        className: "slider-btn prev-slide-btn", ariaLabel: "Move to previous slide", iconOnly: true, icon: "arrowLeft", events: {
+                    click: () => {
+                lifecycles.slideTo(-1);
+                config.scrollMode === "bidirectional" ? lifecycles.navigate() : "";
+            }
+        }
+    }) }
+            ${ Button({
+        className: "slider-btn next-slide-btn", ariaLabel: "Move to next slide", iconOnly: true, icon: "arrowRight", events: {
+                    click: () => {
+                lifecycles.slideTo(1);
+                config.scrollMode === "bidirectional" ? lifecycles.navigate() : "";
+            }
+        }
+    }) }
         </menu>
         <div class="indicators">
             ${ iterate(slides.length, `<span class="indicator"></span>`) }
@@ -107,10 +120,6 @@ export default function Slider(slides = [], config = {}) {
     const sliderElementChildren = [...sliderElement.children];
     const firstChildWidth = sliderElement.firstElementChild.offsetWidth;
     const elementPerView = Math.round(sliderElement.offsetWidth / firstChildWidth);
-
-    if (!views[mode]) {
-        throw new Error(`Unsupported scroll mode: ${ mode }`)
-    };
 
     if (config.loops) {
         sliderElementChildren.slice(-elementPerView).reverse().forEach(element => {
@@ -135,7 +144,11 @@ export default function Slider(slides = [], config = {}) {
         sliderElement.addEventListener("mouseleave", () => { lifecycles.startAutoSlide() });
     };
 
-    if (config.noDisplay) { slider.querySelector(`.${ config.noDisplay }`).classList.add("no-display") };
+    if (config.noDisplay) {
+        slider.querySelectorAll(`.${ config.noDisplay }`).forEach(element => {
+            element.classList.add("no-display")
+        });
+    };
 
     root.style.setProperty("--width", config.width ?? `1000px`);
     root.style.setProperty("--height", config.height ?? `400px`);
@@ -145,7 +158,7 @@ export default function Slider(slides = [], config = {}) {
     root.style.setProperty("--spaceBetween", `${ config.spaceBetween ?? 2 }em`);
 
     [...sliderElement.children].forEach(child => { child.classList.add("slide") });
-    //document.addEventListener("mouseup", () => { lifecycles.dragStop() });
+    document.addEventListener("mouseup", () => { lifecycles.dragStop() });
     attachEvents(sliderElement, config.events);
 
     return slider;

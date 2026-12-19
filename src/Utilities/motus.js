@@ -1,4 +1,5 @@
 import { runtime } from "./runtime.js";
+import Chips from "../components/chips/chips.js";
 import Icon  from "../components/icon/icon.js";
 import Button from "../components/button/button.js";
 import Input from "../components/form/input/input.js";
@@ -11,7 +12,7 @@ import Slider from "../components/sliders/slider/slider.js"
 import { initializeActions, parseHTML, setAttributes, attachEvents } from "@utils/DOM.js";
 
 globalThis.Motus = {
-    Slider,
+    Slider, Chips,
     View, Input, Button, HStack, VStack, Column,
     MediaGroup, MediaScroller, ImgDisplay, Icon,
 

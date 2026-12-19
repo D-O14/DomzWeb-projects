@@ -122,7 +122,7 @@ function Footer(config) {
             ${ config.socials.map(social => {
                 return `
                 <a href="${ social.path }" class="social" title="${ social.name }" aria-label="Link to cravory's ${ social.name } account">
-                    ${Motus.Icon(social.icon)}
+                    ${ Motus.Icon(social.icon) }
                 </a>
             `}).join("") }
             </menu>
@@ -131,75 +131,17 @@ function Footer(config) {
                 treats we have planned for you.
             </p>
             <form class="email-form">
-                ${Input({ id: "emailField", labelClass: "email-input", placeholder: "Your E-mail address", icon: "mail", className: "email-field" })}
-                ${Button({ text: "Subscribe", className: "subscribe-btn" })}
+                ${ Input({ id: "emailField", labelClass: "email-input", placeholder: "Your E-mail address", icon: "mail", className: "email-field" }) }
+                ${ Button({ text: "Subscribe", className: "subscribe-btn" }) }
             </form>
         </div>
     </div>`);
     return footer;
 };
 
-function mediaScroller(items) {
-    return `
-    ${ items.map((category) => `
-        <div class="category">
-            <a href="#/products-page?category=${ category.id }" class="category-img" data-category="${ category.id }"> 
-                <img class="category-display-img" src="${ category.img }" alt="">
-            </a>
-            <span class="category-name">${ category.name }</span>
-        </div>`).join("") }`;
-};
+function Carousel(config = {}) { };
 
-function Chips(elements) {
-    const chips = parseHTML(`
-        ${ elements.map((chip) => {
-        Button({
-            text: chip.label,
-            className: chip.className,
-            events: { click: () => { chip.func() } }
-        })
-    }).join("") }`);
-
-    return chips;
-};
-
-function Carousel(config) { };
-
-function productCard_1(product) {
-    return Motus.Column({
-        tagName: "article", className: "product-card", attributes: [`data-product-id='${ product.id }'`],
-        content: `<div class="card-header">
-            <span class="product-category">${ product.category }</span>
-            ${ Motus.ImgDisplay({
-            className: "product-display",
-            src: product.img, alt: `picture of ${ product.name }`
-        }) }
-        </div>
-        <div class="card-content">
-            <div class="column col-1">
-                <h4 class="product-name">
-                    <a href="#/products/${ product.id }">${ product.name }</a>
-                </h4>
-                <div class="product-tags">
-                ${ product.tags.map(tag => {
-            return `<span class="product-tag">${ tag }</span>`
-        }).join("") }
-                </div>
-            </div> 
-            <div class="column col-2">
-                <span class="product-price">$${ product.price }</span>
-                <menu class="card-actions">
-                    ${ Motus.Button({
-            className: "add-product-btn", iconOnly: true, icon: "plus", action: "addToCart",
-            ariaLabel: `Add ${ product.name } to cart`, attributes: [`data-product-id='${ product.id }'`]
-        }) }
-                </menu>
-            </div>
-        </div>`,
-    });
-};
-
-function productCard_2(product) {
+function productCard(product) {
     return Motus.Column({
         tagName: "article", className: "product-card", attributes: [`data-product-id="${ product.id }"`],
         content: `<div class="card-header">
@@ -224,7 +166,7 @@ function productCard_2(product) {
             </div>
             <menu class="card-actions">
                 ${ Motus.Button({ text: `Order Now ($${ product.price })`, className: "card-btn order-btn" }) }
-                ${ Motus.Button({ icon: "plus", iconOnly: true, className: "card-btn add-product-btn" }) }
+                ${ Motus.Button({ icon: "plus", iconOnly: true, ariaLabel: "Add to Cart", className: "card-btn add-product-btn", attributes: [`data-product-id="${ product.id }"`] }) }
             </menu>
         </div>`});
 };
@@ -290,14 +232,21 @@ function homePage() {
                 -Products and variations-
             </h2>
             <div class="categories">
-                ${ mediaScroller(config.categories) }
+                ${ Motus.MediaScroller({
+        items: config.categories,
+        markup: (category) => {
+            return `<a href="#/products-page?category=${ category.id }" class="category-img" data-category="${ category.id }">
+                        ${ Motus.ImgDisplay({ className: "media-element", src: category.img, alt: category.name }) }
+                    </a>
+                    <span class="category-name">${ category.name }</span>`}
+    }) }
             </div>
         </div>
     </section>
 
     <section class="specials-section">
         <div class="wrapper">
-            <h2 class="section-header">-Our Most Loved Products-</h2>
+            <h2 class="section-header">-Our Best-selling Products-</h2>
             <div class="specials"></div>
         </div>
     </section>
@@ -326,29 +275,28 @@ function homePage() {
         <h2 class="section-header spaced">
             -Featured Products-
             <a href="#/menu" class="btn view-btn">
-                View Menu
                 ${ Motus.Icon("arrowRight") }
             </a>
         </h2>
         <div class="products-grid">
             ${ config.products.filter(product => product.popular).map((product) => {
-        return productCard_2(product)
+        return productCard(product)
     }).join("") }
         </div>
     </div>
     </section>
     
     <section class="testimonials-section" id="testimonials">
-        <span class="mark">${Icon("squareQuote")}</span>
+        <span class="mark">${ Icon("squareQuote") }</span>
         <div class="wrapper">
-            <h2 class="section-header">-What our customers say-</h2>
+            <h2 class="section-header">-What our guests say-</h2>
             ${ Motus.View({
-                viewHeight: "100%",
-                content: Motus.Slider(config.testimonials, {
-                    slidesPerView: 3, spaceBetween: 2, sliderHeight: "300px", noDisplay: "indicators",
-                    width: "1000px", height: "400px", markup: (testimonial) => { return TestimonialCard(testimonial) }
-                })
-            }) }
+        viewHeight: "100%",
+        content: Motus.Slider(config.testimonials, {
+            slidesPerView: 3, spaceBetween: 2, sliderHeight: "300px", noDisplay: "indicators",
+            width: "1000px", height: "400px", markup: (testimonial) => { return TestimonialCard(testimonial) }
+        })
+    }) }
         </div>
     </section>
     

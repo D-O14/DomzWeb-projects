@@ -99,6 +99,20 @@ export function sortOldest(data, property, render, object) {
     render({ ...object, items: oldest });
 };
 
+export function chunkArray(array, size) {
+    const results = [];
+    while (array.length) {
+        results.push(array.slice(0, size));
+        array = array.slice(size);
+    };
+    return results;
+};
+
+export function mask(string, options = {}) {
+    return string.slice(options.targetLength ?? -4)
+        .padStart(string.length, options.maskedBy)
+};
+
 /* Helpers */
 
 function isThisWeek(date) {

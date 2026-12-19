@@ -12,10 +12,11 @@ import { parseHTML, attachEvents, setAttributes } from "@utils/DOM.js"
  */
 
 export default function Button(config = {}) {
-    config = {
-        events: { click: (e) => { ripple(e, button) } },
+    /*config = {
+        events: { click: (e) => { lifecycles.ripple(e, button) } },
         ...config
-    };
+    };*/
+
     const state = { loading: config.loading, disabled: config.disabled };
 
     const lifecycles = {
@@ -35,10 +36,10 @@ export default function Button(config = {}) {
         }
     };
 
-    const button = parseHTML(`<button type="${ config.type ?? "button" }" ${ config.iconOnly ? `aria-label="${ config.text ?? config.ariaLabel }"` : "" } 
+    const button = parseHTML(`<button ${ config.type ? `type="${ config.type }` : "" } ${ config.iconOnly ? `aria-label="${ config.text ?? config.ariaLabel }"` : "" } 
         class="${ config.className ?? "motus-btn" }"  ${ config.id ? `id="${ config.id }"` : "" }
         ${ config.disabled ? `disabled` : "" } ${ config.action ? `data-action="${ config.action }"` : "" } 
-        ${ setAttributes(config.attributes) }>
+        ${ setAttributes(config.attributes) } ${ config.value ? `value="${ config.value }"` : "" }>
         ${ config.iconOnly ?
             `<span class="icon ${ config.icon }-icon" data-icon="${ config.icon ?? "" }"></span >` :
             `<span class="text">${ config.text ?? "Button" }</span>
